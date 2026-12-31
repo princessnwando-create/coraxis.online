@@ -14,7 +14,7 @@ class AddCountToAutologinTokensTable extends Migration
     public function up()
     {
         Schema::table('autologin_tokens', function (Blueprint $table) {
-            $table->integer('count')->default(0)->nullable()->after('path');
+            $table->integer('count')->default(0)->nullable();
         });
     }
 

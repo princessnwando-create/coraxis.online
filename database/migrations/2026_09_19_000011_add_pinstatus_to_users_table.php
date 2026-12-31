@@ -17,7 +17,7 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             if (! Schema::hasColumn('users', 'pinstatus')) {
-                $table->string('pinstatus')->nullable()->default('0')->after('pin');
+                $table->string('pinstatus')->nullable()->default('0');
             }
         });
     }

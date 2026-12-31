@@ -15,10 +15,10 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             if (! Schema::hasColumn('users', 'cstatus')) {
-                $table->string('cstatus')->nullable()->after('remember_token');
+                $table->string('cstatus')->nullable();
             }
             if (! Schema::hasColumn('users', 'assign_to')) {
-                $table->unsignedBigInteger('assign_to')->nullable()->after('cstatus');
+                $table->unsignedBigInteger('assign_to')->nullable();
             }
         });
     }

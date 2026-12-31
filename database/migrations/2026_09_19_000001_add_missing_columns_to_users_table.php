@@ -9,9 +9,9 @@ class AddMissingColumnsToUsersTable extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('lastname')->nullable()->after('name');
-            $table->string('middlename')->nullable()->after('lastname');
-            $table->string('username')->nullable()->unique()->after('email');
+            $table->string('lastname')->nullable();
+            $table->string('middlename')->nullable();
+            $table->string('username')->nullable()->unique();
             $table->string('curr')->nullable();
             $table->string('s_curr')->nullable();
             $table->string('accounttype')->nullable();

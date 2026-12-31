@@ -18,22 +18,22 @@ return new class extends Migration
     {
         Schema::table('notifications', function (Blueprint $table) {
             if (! Schema::hasColumn('notifications', 'title')) {
-                $table->string('title')->nullable()->after('user_id');
+                $table->string('title')->nullable();
             }
             if (! Schema::hasColumn('notifications', 'type')) {
-                $table->string('type')->nullable()->after('message');
+                $table->string('type')->nullable();
             }
             if (! Schema::hasColumn('notifications', 'icon')) {
-                $table->string('icon')->nullable()->after('type');
+                $table->string('icon')->nullable();
             }
             if (! Schema::hasColumn('notifications', 'link')) {
-                $table->string('link')->nullable()->after('icon');
+                $table->string('link')->nullable();
             }
             if (! Schema::hasColumn('notifications', 'is_read')) {
-                $table->boolean('is_read')->default(false)->after('link');
+                $table->boolean('is_read')->default(false);
             }
             if (! Schema::hasColumn('notifications', 'data')) {
-                $table->text('data')->nullable()->after('is_read');
+                $table->text('data')->nullable();
             }
         });
     }

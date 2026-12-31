@@ -16,7 +16,7 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             if (! Schema::hasColumn('users', 'withdrawotp')) {
-                $table->string('withdrawotp')->nullable()->after('remember_token');
+                $table->string('withdrawotp')->nullable();
             }
         });
     }

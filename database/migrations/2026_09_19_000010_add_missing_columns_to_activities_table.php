@@ -17,19 +17,19 @@ return new class extends Migration
     {
         Schema::table('activities', function (Blueprint $table) {
             if (! Schema::hasColumn('activities', 'user')) {
-                $table->unsignedBigInteger('user')->nullable()->after('id');
+                $table->unsignedBigInteger('user')->nullable();
             }
             if (! Schema::hasColumn('activities', 'ip_address')) {
-                $table->string('ip_address')->nullable()->after('user');
+                $table->string('ip_address')->nullable();
             }
             if (! Schema::hasColumn('activities', 'device')) {
-                $table->string('device')->nullable()->after('ip_address');
+                $table->string('device')->nullable();
             }
             if (! Schema::hasColumn('activities', 'browser')) {
-                $table->string('browser')->nullable()->after('device');
+                $table->string('browser')->nullable();
             }
             if (! Schema::hasColumn('activities', 'os')) {
-                $table->string('os')->nullable()->after('browser');
+                $table->string('os')->nullable();
             }
         });
     }
