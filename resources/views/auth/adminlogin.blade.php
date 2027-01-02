@@ -254,6 +254,15 @@
 
     // Enhanced form interactions
     document.addEventListener('DOMContentLoaded', function() {
+        // Prevent double submission (second post would fail with 419 after login)
+        document.querySelectorAll('form').forEach(function(form) {
+            form.addEventListener('submit', function(e) {
+                if (form.dataset.submitted === '1') { e.preventDefault(); return; }
+                form.dataset.submitted = '1';
+                form.querySelectorAll('button[type="submit"]').forEach(function(b) { b.disabled = true; b.style.opacity = '0.7'; });
+            });
+        });
+
         // Add floating label effect
         const inputs = document.querySelectorAll('input[type="email"], input[type="password"]');
         inputs.forEach(input => {
